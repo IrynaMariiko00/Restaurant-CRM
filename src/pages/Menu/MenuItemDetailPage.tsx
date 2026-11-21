@@ -136,7 +136,7 @@ export const MenuItemDetailPage = () => {
           {formatMenuPrice(
             item.price,
             i18n.resolvedLanguage ?? i18n.language,
-            restaurant?.currency,
+            item.currency ?? restaurant?.currency,
           )}
         </p>
 

@@ -253,7 +253,12 @@
     "resend_email": "Resend registration email",
     "resend_email_sending": "Sending...",
     "resend_email_success": "Email sent to {{email}}",
-    "resend_email_error": "Could not send email"
+    "resend_email_error": "Could not send email",
+    "restaurant_timezone": "Time zone",
+    "restaurant_region_confirm_title": "Change region?",
+    "restaurant_region_confirm_lead": "The restaurant currency will change. Menu prices are not converted: the same numbers stay in the new currency. This is only possible when there are no open orders.",
+    "restaurant_region_confirm": "Change region",
+    "edit_employee_delete_error": "Could not delete the employee"
   },
   "menu": {
     "brand": "Restaurant CRM",

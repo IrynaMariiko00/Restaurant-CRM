@@ -238,21 +238,48 @@ export const useEditEmployee = () => {
       if (form.isAdmin !== initialData.isAdmin) {
         payload.isAdmin = form.isAdmin;
       }
-      if (!isSelf && form.isDeleted !== initialData.isDeleted) {
-        payload.isDeleted = form.isDeleted;
+
+      const shouldDelete =
+        !isSelf && form.isDeleted && !initialData.isDeleted;
+      const shouldRestore =
+        !isSelf && !form.isDeleted && initialData.isDeleted;
+      if (shouldRestore) {
+        payload.isDeleted = false;
       }
 
-      const response = await employeeApi.updateEmployee(
-        employeeId,
-        payload,
-        uploadedFile,
-      );
+      const hasProfileChanges =
+        uploadedFile != null ||
+        payload.firstName !== initialData.firstName ||
+        payload.lastName !== initialData.lastName ||
+        payload.email !== initialData.email ||
+        payload.phone !== initialData.phone ||
+        payload.isAdmin !== undefined ||
+        shouldRestore;
 
-      if (!response.success || !response.data) {
-        setSaveError(
-          response.errors?.[0] ?? t("admin.edit_employee_save_error"),
+      if (hasProfileChanges || !shouldDelete) {
+        const response = await employeeApi.updateEmployee(
+          employeeId,
+          payload,
+          uploadedFile,
         );
-        return;
+
+        if (!response.success || !response.data) {
+          setSaveError(
+            response.errors?.[0] ?? t("admin.edit_employee_save_error"),
+          );
+          return;
+        }
+      }
+
+      if (shouldDelete) {
+        const deleteResponse = await employeeApi.deleteEmployee(employeeId);
+
+        if (!deleteResponse.success) {
+          setSaveError(
+            deleteResponse.errors?.[0] ?? t("admin.edit_employee_delete_error"),
+          );
+          return;
+        }
       }
 
       feedback.success(t("admin.edit_employee_save_success"));

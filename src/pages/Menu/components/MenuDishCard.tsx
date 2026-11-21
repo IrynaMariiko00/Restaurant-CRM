@@ -50,7 +50,7 @@ export const MenuDishCard = ({
             {formatMenuPrice(
               item.price,
               i18n.resolvedLanguage ?? i18n.language,
-              restaurant?.currency,
+              item.currency ?? restaurant?.currency,
             )}
           </p>
           <h2 className="menu-dish__name">{name}</h2>

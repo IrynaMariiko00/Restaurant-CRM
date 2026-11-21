@@ -11,11 +11,13 @@ export interface Restaurant {
   language: string;
   currency: string;
   paymentProvider: string;
+  timeZone: string;
 }
 
 export type RestaurantUpdateParams = {
   name?: string;
   defaultRegion?: RestaurantRegion;
+  confirmMenuPrices?: boolean;
 };
 
 export type RestaurantResponse = BaseResponse<Restaurant>;

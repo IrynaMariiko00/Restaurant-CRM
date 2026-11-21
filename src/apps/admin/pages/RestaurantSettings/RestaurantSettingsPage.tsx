@@ -1,6 +1,7 @@
 import { AdminPageShell } from "@/apps/admin/components/AdminPageShell";
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
 import { ProfileTextField } from "@/apps/staff/pages/EmployeeProfilePage/components/ProfileTextField";
+import { ConfirmDialog } from "@/ui/ConfirmDialog";
 import { FormSelect } from "@/ui/FormSelect";
 import { PageLoader } from "@/ui/PageLoader";
 import type { RestaurantRegion } from "@/types/restaurant";
@@ -30,6 +31,9 @@ export const RestaurantSettingsPage = () => {
     handleLogoChange,
     handleBackgroundChange,
     handleSubmit,
+    confirmRegionOpen,
+    setConfirmRegionOpen,
+    confirmRegionChange,
     t,
   } = useRestaurantSettings();
 
@@ -41,7 +45,7 @@ export const RestaurantSettingsPage = () => {
       {isLoading ? (
         <PageLoader />
       ) : loadError ? (
-        <p className="text-center text-sm text-[var(--error-color)]">
+        <p className="text-center error-text">
           {loadError}
         </p>
       ) : (
@@ -110,6 +114,10 @@ export const RestaurantSettingsPage = () => {
                       <span>{t("admin.restaurant_payment")}</span>
                       <strong>{restaurant.paymentProvider}</strong>
                     </li>
+                    <li>
+                      <span>{t("admin.restaurant_timezone")}</span>
+                      <strong>{restaurant.timeZone}</strong>
+                    </li>
                   </ul>
                 )}
               </div>
@@ -124,6 +132,21 @@ export const RestaurantSettingsPage = () => {
               onChange={handleBackgroundChange}
             />
           </AuthFormCard>
+
+          <ConfirmDialog
+            open={confirmRegionOpen}
+            title={t("admin.restaurant_region_confirm_title")}
+            description={<p>{t("admin.restaurant_region_confirm_lead")}</p>}
+            confirmLabel={t("admin.restaurant_region_confirm")}
+            cancelLabel={t("common.cancel")}
+            isLoading={isSubmitting}
+            onConfirm={() => {
+              void confirmRegionChange();
+            }}
+            onCancel={() => {
+              if (!isSubmitting) setConfirmRegionOpen(false);
+            }}
+          />
         </div>
       )}
     </AdminPageShell>

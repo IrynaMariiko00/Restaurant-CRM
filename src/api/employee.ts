@@ -5,7 +5,9 @@ import type {
   FinalizeEmailChange,
   UpdateEmployeeRequest,
 } from "@/types/employee";
+import type { ActionResponse } from "@/types/auth";
 import { toEmployeeMultipartBody } from "./employeeFormData";
+import { parseActionResponse } from "./parseActionResponse";
 import { api } from "./api";
 
 function toUpdateEmployeeFormData(
@@ -44,6 +46,10 @@ export const employeeApi = {
       toUpdateEmployeeFormData(data, profilePicture),
     );
     return response.data;
+  },
+  deleteEmployee: async (id: number): Promise<ActionResponse> => {
+    const response = await api.delete(`/employees/${id}`);
+    return parseActionResponse(response);
   },
   finalizeEmailChange: async (
     data: FinalizeEmailChange,

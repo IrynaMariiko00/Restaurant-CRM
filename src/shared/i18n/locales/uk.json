@@ -254,7 +254,12 @@
     "resend_email": "Надіслати лист реєстрації",
     "resend_email_sending": "Надсилання...",
     "resend_email_success": "Лист надіслано на {{email}}",
-    "resend_email_error": "Не вдалося надіслати лист"
+    "resend_email_error": "Не вдалося надіслати лист",
+    "restaurant_timezone": "Часовий пояс",
+    "restaurant_region_confirm_title": "Змінити регіон?",
+    "restaurant_region_confirm_lead": "Валюта закладу зміниться. Ціни меню не конвертуються: ті самі числа лишаться в новій валюті. Це можливо, лише коли немає відкритих замовлень.",
+    "restaurant_region_confirm": "Змінити регіон",
+    "edit_employee_delete_error": "Не вдалося видалити працівника"
   },
   "menu": {
     "brand": "Restaurant CRM",

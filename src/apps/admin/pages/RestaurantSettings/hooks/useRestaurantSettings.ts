@@ -39,6 +39,10 @@ export function useRestaurantSettings() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [confirmRegionOpen, setConfirmRegionOpen] = useState(false);
+
+  const regionChanged =
+    restaurant != null && defaultRegion !== restaurant.defaultRegion;
 
   const existingLogoUrl = useImageUrl(restaurant?.logoId);
   const existingBackgroundUrl = useImageUrl(restaurant?.backgroundImageId);
@@ -177,22 +181,18 @@ export function useRestaurantSettings() {
     setSubmitError(null);
   };
 
-  const handleSubmit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!canSubmit) return;
-
+  const save = async (confirmMenuPrices: boolean) => {
     const trimmed = name.trim();
-    if (!trimmed) {
-      setFieldErrors((prev) => ({ ...prev, name: "validation.required" }));
-      return;
-    }
-
     setIsSubmitting(true);
     setSubmitError(null);
 
     try {
       const response = await restaurantApi.updateRestaurant(
-        { name: trimmed, defaultRegion },
+        {
+          name: trimmed,
+          defaultRegion,
+          ...(confirmMenuPrices ? { confirmMenuPrices: true } : {}),
+        },
         {
           logo: logoFile,
           backgroundImage: backgroundFile,
@@ -228,6 +228,28 @@ export function useRestaurantSettings() {
     }
   };
 
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!canSubmit) return;
+
+    if (!name.trim()) {
+      setFieldErrors((prev) => ({ ...prev, name: "validation.required" }));
+      return;
+    }
+
+    if (regionChanged) {
+      setConfirmRegionOpen(true);
+      return;
+    }
+
+    await save(false);
+  };
+
+  const confirmRegionChange = async () => {
+    await save(true);
+    setConfirmRegionOpen(false);
+  };
+
   return {
     restaurant,
     name,
@@ -245,6 +267,9 @@ export function useRestaurantSettings() {
     handleLogoChange,
     handleBackgroundChange,
     handleSubmit,
+    confirmRegionOpen,
+    setConfirmRegionOpen,
+    confirmRegionChange,
     t,
   };
 }

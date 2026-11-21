@@ -15,6 +15,7 @@ export interface MenuItem {
   maxQuantityPerPerson: number | null;
   weightGrams?: number | null;
   price: number;
+  currency?: string | null;
   imageId: number | null;
   childCategoryId: number;
 }

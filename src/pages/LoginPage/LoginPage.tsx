@@ -25,7 +25,7 @@ export const LoginPage = () => {
           {t("common.guest_hint")}{" "}
           <Link
             to="/"
-            className="font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+            className="btn-link"
           >
             {t("common.guest_link")}
           </Link>

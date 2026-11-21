@@ -22,7 +22,7 @@ export const ForgotPasswordPage = () => {
       footer={
         <Link
           to="/login"
-          className="font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+          className="btn-link"
         >
           {t("common.forgot_password-back-link-text")}
         </Link>

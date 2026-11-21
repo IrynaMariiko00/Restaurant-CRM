@@ -10,6 +10,7 @@ export type ConfirmDialogProps = {
   cancelLabel: string;
   tone?: "default" | "danger";
   align?: "start" | "center";
+  size?: "default" | "wide";
   isLoading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -23,6 +24,7 @@ export function ConfirmDialog({
   cancelLabel,
   tone = "default",
   align = "start",
+  size = "default",
   isLoading = false,
   onConfirm,
   onCancel,
@@ -65,7 +67,7 @@ export function ConfirmDialog({
       <div
         className={`confirm-dialog__panel${
           align === "center" ? " confirm-dialog__panel--center" : ""
-        }`}
+        }${size === "wide" ? " confirm-dialog__panel--wide" : ""}`}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -73,7 +75,7 @@ export function ConfirmDialog({
       >
         <button
           type="button"
-          className="confirm-dialog__close"
+          className="btn-icon confirm-dialog__close"
           aria-label={cancelLabel}
           disabled={isLoading}
           onClick={() => {
@@ -94,7 +96,7 @@ export function ConfirmDialog({
           <button
             ref={cancelRef}
             type="button"
-            className="btn-ghost"
+            className="btn-ghost btn-block"
             disabled={isLoading}
             onClick={onCancel}
           >
@@ -102,7 +104,7 @@ export function ConfirmDialog({
           </button>
           <button
             type="button"
-            className={tone === "danger" ? "btn-danger" : "btn-accent"}
+            className={`${tone === "danger" ? "btn-danger" : "btn-accent"} btn-block`}
             disabled={isLoading}
             onClick={onConfirm}
           >

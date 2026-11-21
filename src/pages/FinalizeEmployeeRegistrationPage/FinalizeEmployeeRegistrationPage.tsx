@@ -38,7 +38,7 @@ export function FinalizeEmployeeRegistrationPage() {
       footer={
         <Link
           to="/login"
-          className="font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+          className="btn-link"
         >
           {t("common.confirm_account-login-link")}
         </Link>
@@ -77,7 +77,7 @@ export function FinalizeEmployeeRegistrationPage() {
         </AuthFormCard>
       ) : (
         <div className="rounded-[24px] border border-[var(--border-color)] bg-[var(--bg-light)] p-6 text-center shadow-sm">
-          <p className="text-sm text-[var(--error-color)]">
+          <p className="error-text">
             {t("common.confirm_account-invalid-link")}
           </p>
         </div>

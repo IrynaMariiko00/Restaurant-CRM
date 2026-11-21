@@ -90,7 +90,7 @@ export function CategoriesManagementPage() {
         {isLoadingParents && parents.length === 0 ? (
           <PageLoader />
         ) : loadError ? (
-          <p className="text-center text-sm text-[var(--error-color)]">
+          <p className="text-center error-text">
             {loadError}
           </p>
         ) : (
@@ -147,7 +147,7 @@ export function CategoriesManagementPage() {
               )}
             </p>
             {deleteError && (
-              <p className="mt-2 text-sm text-[var(--error-color)]">
+              <p className="mt-2 error-text">
                 {deleteError}
               </p>
             )}

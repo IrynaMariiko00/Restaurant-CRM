@@ -453,6 +453,23 @@
   z-index: 5;
 }
 
+.menu-dish-menu--inline {
+  position: relative;
+  top: auto;
+  right: auto;
+  flex-shrink: 0;
+
+  .menu-dish-menu__trigger {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    color: var(--secondary-text);
+  }
+}
+
 .menu-dish-menu--open {
   z-index: 30;
 }

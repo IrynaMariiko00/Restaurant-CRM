@@ -69,12 +69,12 @@ export const GuestLayout = () => {
   if (error || !table) {
     return (
       <div className="guest-layout-wrapper flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-sm text-[var(--error-color)]">
+        <p className="error-text">
           {error ?? t("guest.table_unavailable")}
         </p>
         <Link
           to="/"
-          className="text-sm font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+          className="btn-link text-sm"
         >
           {t("guest.table_join_back")}
         </Link>

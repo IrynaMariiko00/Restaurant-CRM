@@ -173,7 +173,7 @@ export const ScanQRCodePage = () => {
           </AccentButton>
 
           {error && (
-            <p className="mt-3 max-w-[280px] text-sm text-[var(--error-color)]">
+            <p className="mt-3 max-w-[280px] error-text">
               {t("common.camera_error")}
             </p>
           )}

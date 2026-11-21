@@ -69,7 +69,7 @@ export const ChangePasswordPage = () => {
       <p className="mt-5 text-center">
         <Link
           to="/staff/profile"
-          className="text-sm font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+          className="btn-link text-sm"
         >
           {t("staff.profile_title")}
         </Link>

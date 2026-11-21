@@ -36,7 +36,7 @@ export const UsersManagementPage = () => {
           />
         </div>
       ) : loadError ? (
-        <p className="text-center text-sm text-[var(--error-color)]">
+        <p className="text-center error-text">
           {loadError}
         </p>
       ) : employees.length === 0 ? (

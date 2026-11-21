@@ -72,7 +72,7 @@ export function RestaurantImageField({
       )}
 
       {error && (
-        <p className="mt-2 text-sm text-[var(--error-color)]">{t(error)}</p>
+        <p className="mt-2 error-text">{t(error)}</p>
       )}
     </div>
   );

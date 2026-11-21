@@ -1,5 +1,6 @@
 import { Loader2, Plus } from "lucide-react";
 import { AdminPageShell } from "@/apps/admin/components/AdminPageShell";
+import { FilterTabs } from "@/ui/FilterTabs";
 import { PageLoader } from "@/ui/PageLoader";
 import { DiningTableListItem } from "./components/DiningTableListItem";
 import {
@@ -37,28 +38,15 @@ export const TablesManagementPage = () => {
     >
       <div className="tables-page">
         <div className="tables-page__toolbar">
-          <div
-            className="tables-page__filters"
-            role="tablist"
-            aria-label={t("admin.tables_filter_label")}
-          >
-            {FILTERS.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                role="tab"
-                aria-selected={activityFilter === filter}
-                className={`tables-page__filter${
-                  activityFilter === filter
-                    ? " tables-page__filter--active"
-                    : ""
-                }`}
-                onClick={() => setActivityFilter(filter)}
-              >
-                {t(`admin.tables_filter_${filter}`)}
-              </button>
-            ))}
-          </div>
+          <FilterTabs
+            options={FILTERS.map((filter) => ({
+              value: filter,
+              label: t(`admin.tables_filter_${filter}`),
+            }))}
+            value={activityFilter}
+            onChange={setActivityFilter}
+            ariaLabel={t("admin.tables_filter_label")}
+          />
 
           <button
             type="button"
@@ -78,11 +66,11 @@ export const TablesManagementPage = () => {
         {isLoading ? (
           <PageLoader />
         ) : loadError ? (
-          <p className="text-center text-sm text-[var(--error-color)]">
+          <p className="text-center error-text">
             {loadError}
           </p>
         ) : tables.length === 0 ? (
-          <p className="tables-page__empty">{emptyLabel}</p>
+          <p className="empty-state">{emptyLabel}</p>
         ) : (
           <ul className="tables-page__list">
             {tables.map((table) => (

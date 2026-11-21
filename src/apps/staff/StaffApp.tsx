@@ -12,6 +12,9 @@ import { ScheduleManagementPage } from "@/apps/admin/pages/ScheduleManagement/Sc
 import { TablesManagementPage } from "@/apps/admin/pages/TablesManagement/TablesManagementPage";
 import { CategoriesManagementPage } from "@/apps/admin/pages/MenuManagement/CategoriesManagementPage";
 import { MenuItemEditorPage } from "@/apps/admin/pages/MenuManagement/MenuItemEditorPage";
+import { OrderDetailPage } from "@/apps/staff/pages/Orders/OrderDetailPage";
+import { OrdersHistoryPage } from "@/apps/staff/pages/Orders/OrdersHistoryPage";
+import { OrdersListPage } from "@/apps/staff/pages/Orders/OrdersListPage";
 import { MenuListPage } from "@/pages/Menu/MenuListPage";
 import { MenuItemDetailPage } from "@/pages/Menu/MenuItemDetailPage";
 
@@ -24,6 +27,9 @@ export const StaffApp = () => {
           <Route path="profile" element={<EmployeeProfilePage />} />
           <Route path="change-password" element={<ChangePasswordPage />} />
           <Route path="menu" element={<MenuListPage />} />
+          <Route path="orders" element={<OrdersListPage />} />
+          <Route path="orders/history" element={<OrdersHistoryPage />} />
+          <Route path="orders/:id" element={<OrderDetailPage />} />
 
           <Route element={<RequireAdmin />}>
             <Route

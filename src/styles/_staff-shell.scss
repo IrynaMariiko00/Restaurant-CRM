@@ -739,7 +739,6 @@
 }
 
 .employee-card__chip--pending {
-  border-color: color-mix(in srgb, var(--error-color), transparent 35%);
   background: color-mix(in srgb, var(--error-color), transparent 92%);
   color: var(--error-color);
 }
@@ -993,7 +992,7 @@
   margin-bottom: 1rem;
 }
 
-.tables-page__filters {
+.filter-tabs {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.2rem;
@@ -1002,7 +1001,7 @@
   background: color-mix(in srgb, var(--bg-light), transparent 20%);
 }
 
-.tables-page__filter {
+.filter-tabs__tab {
   padding: 0.35rem 0.75rem;
   border: none;
   border-radius: 9999px;
@@ -1029,7 +1028,7 @@
   margin-left: auto;
 }
 
-.tables-page__empty {
+.empty-state {
   margin: 0;
   padding: 1.5rem 1rem;
   border: 1px dashed var(--border-color);

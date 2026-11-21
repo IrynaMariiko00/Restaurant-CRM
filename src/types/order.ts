@@ -1,4 +1,5 @@
 import type { BaseResponse } from "./auth";
+import type { Payment } from "./payment";
 
 export type OrderStatus = "OPENED" | "CLOSED";
 
@@ -86,10 +87,8 @@ export interface OrderListData {
   meta: OrderPageMeta;
 }
 
-export type OrderPayment = Record<string, unknown>;
-
 export interface OrderPaymentListData {
-  items: OrderPayment[];
+  items: Payment[];
   meta: OrderPageMeta;
 }
 

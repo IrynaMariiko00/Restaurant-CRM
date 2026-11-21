@@ -363,7 +363,6 @@
     "list_desc": "Open orders from all tables",
     "list_empty": "No open orders right now",
     "list_load_error": "Could not load orders",
-    "refresh": "Refresh",
     "history_link": "History",
     "table_label": "Table #{{id}}",
     "order_number": "Order #{{id}}",
@@ -437,17 +436,14 @@
     "close_manual_confirm": "Close order",
     "history_title": "Order history",
     "history_desc": "Past and current orders with filters",
-    "history_status_label": "Order status",
     "history_filter": {
       "ALL": "All",
       "OPENED": "Open",
       "CLOSED": "Closed"
     },
-    "history_from": "From",
-    "history_to": "To",
     "history_empty": "No orders match the filters",
     "history_load_error": "Could not load order history",
-    "col_order": "Order",
+    "col_order": "No.",
     "col_table": "Table",
     "col_status": "Status",
     "col_opened": "Opened",
@@ -462,7 +458,6 @@
     "guest_mine": "My items",
     "guest_mine_empty": "You have not added anything yet",
     "guest_other": "Guest #{{id}} (at your table)",
-    "guest_empty": "No order yet. Open the menu and add a dish.",
     "guest_open_menu": "Open menu",
     "guest_load_error": "Could not load your order",
     "guest_add_more": "Add more",
@@ -487,6 +482,35 @@
     "guest_edit_comment_confirm": "Save",
     "guest_edit_quantity": "Change quantity",
     "guest_edit_quantity_title": "Quantity",
-    "guest_add_comment": "Add note"
+    "guest_add_comment": "Add note",
+    "side_save": "Save",
+    "side_close": "Close",
+    "items_filter_label": "Item status",
+    "items_filter_empty": "No items with this status",
+    "history_all_statuses": "All statuses",
+    "history_period": "Period",
+    "history_reset": "Reset",
+    "reassign": "Reassign",
+    "reassign_title": "Reassign order",
+    "reassign_lead": "Choose the employee who will take over this order. Only employees with a confirmed email are available.",
+    "reassign_pick": "Choose an employee",
+    "reassign_confirm": "Reassign",
+    "reassign_success": "Order reassigned",
+    "reassign_error": "Could not reassign the order",
+    "reassign_load_error": "Could not load employees",
+    "payments_title": "Payments",
+    "payments_empty": "No payments yet",
+    "payment_status": {
+      "SUCCEEDED": "Paid",
+      "PENDING": "Pending",
+      "FAILED": "Failed",
+      "EXPIRED": "Expired"
+    },
+    "payment_method": {
+      "ONLINE": "Online",
+      "CASH": "Cash"
+    },
+    "payment_tip": "tip {{amount}}",
+    "payments_load_error": "Could not load payments"
   }
 }

@@ -38,7 +38,7 @@ export const EmployeeProfilePage = () => {
       {isLoading ? (
         <PageLoader />
       ) : loadError ? (
-        <p className="text-center text-sm text-[var(--error-color)]">
+        <p className="text-center error-text">
           {loadError}
         </p>
       ) : (
@@ -89,7 +89,7 @@ export const EmployeeProfilePage = () => {
         <p className="mt-5 text-center">
           <Link
             to="/staff/change-password"
-            className="text-sm font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+            className="btn-link text-sm"
           >
             {t("admin.change_password_title")}
           </Link>

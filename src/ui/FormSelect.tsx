@@ -1,11 +1,12 @@
 import { ChevronDown } from "lucide-react";
 import {
-  useEffect,
+  useCallback,
   useId,
   useRef,
   useState,
   type KeyboardEvent,
 } from "react";
+import { useDismiss } from "@/hooks/useDismiss";
 
 export type FormSelectOption = {
   value: string;
@@ -20,6 +21,8 @@ type FormSelectProps = {
   disabled?: boolean;
   required?: boolean;
   error?: boolean;
+  size?: "default" | "sm";
+  shape?: "default" | "pill";
   "aria-required"?: boolean;
   onChange: (value: string) => void;
 };
@@ -32,6 +35,8 @@ export function FormSelect({
   disabled = false,
   required = false,
   error = false,
+  size = "default",
+  shape = "default",
   "aria-required": ariaRequired,
   onChange,
 }: FormSelectProps) {
@@ -39,35 +44,14 @@ export function FormSelect({
   const selectId = id ?? generatedId;
   const listId = `${selectId}-listbox`;
   const rootRef = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
+  const [isOpenState, setOpen] = useState(false);
+  const open = isOpenState && !disabled;
 
   const selected = options.find((option) => option.value === value);
   const displayLabel = selected?.label || placeholder;
 
-  useEffect(() => {
-    if (!open) return;
-
-    const onPointerDown = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (disabled) setOpen(false);
-  }, [disabled]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, rootRef, close);
 
   const pick = (next: string) => {
     onChange(next);
@@ -87,7 +71,7 @@ export function FormSelect({
       ref={rootRef}
       className={`form-select${open ? " form-select--open" : ""}${
         disabled ? " form-select--disabled" : ""
-      }${error ? " form-select--error" : ""}`}
+      }${error ? " form-select--error" : ""}${size === "sm" ? " form-select--sm" : ""}${shape === "pill" ? " form-select--pill" : ""}`}
     >
       <button
         id={selectId}
@@ -113,7 +97,7 @@ export function FormSelect({
         <ChevronDown className="form-select__chevron" aria-hidden strokeWidth={2.25} />
       </button>
 
-      {open && !disabled && (
+      {open && (
         <ul id={listId} className="form-select__menu" role="listbox" tabIndex={-1}>
           <li role="presentation">
             <button

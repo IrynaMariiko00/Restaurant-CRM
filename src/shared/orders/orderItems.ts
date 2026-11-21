@@ -45,7 +45,7 @@ export function getEmployeeActions(item: OrderItem): OrderItemEmployeeStatus[] {
   return actions;
 }
 
-export function canGuestEditItem(item: OrderItem) {
+export function isItemEditable(item: OrderItem) {
   return getFulfillmentStatus(item) === "ORDERED" && !isItemPaid(item);
 }
 
@@ -57,20 +57,20 @@ export function flattenOrderItems(groups: GuestOrderItems[] | null) {
   return (groups ?? []).flatMap((group) => group.orderItems);
 }
 
+function isActive(item: OrderItem) {
+  return getFulfillmentStatus(item) !== "CANCELED";
+}
+
 export function sumOrderItems(items: OrderItem[]) {
-  return items.reduce(
-    (sum, item) =>
-      getFulfillmentStatus(item) === "CANCELED" ? sum : sum + getItemTotal(item),
-    0,
-  );
+  return items
+    .filter(isActive)
+    .reduce((sum, item) => sum + getItemTotal(item), 0);
 }
 
 export function countOrderItems(items: OrderItem[]) {
-  return items.reduce(
-    (count, item) =>
-      getFulfillmentStatus(item) === "CANCELED" ? count : count + item.quantity,
-    0,
-  );
+  return items
+    .filter(isActive)
+    .reduce((count, item) => count + item.quantity, 0);
 }
 
 export function formatOrderDateTime(value: string | null, language?: string) {

@@ -1,0 +1,39 @@
+.date-range-picker__popover {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-primary);
+  box-shadow:
+    0 12px 28px color-mix(in srgb, var(--color-black, #0a0a0f), transparent 88%),
+    0 2px 8px color-mix(in srgb, var(--color-violet-blue), transparent 88%);
+
+  .rdp-root {
+    --rdp-accent-color: var(--color-violet-blue);
+    --rdp-accent-background-color: color-mix(
+      in srgb,
+      var(--color-violet-blue),
+      transparent 85%
+    );
+    --rdp-range_middle-background-color: color-mix(
+      in srgb,
+      var(--color-violet-blue),
+      transparent 88%
+    );
+    --rdp-range_middle-color: var(--primary-text);
+    --rdp-today-color: var(--color-violet-blue);
+    --rdp-day-width: 2.25rem;
+    --rdp-day-height: 2.25rem;
+    --rdp-day_button-width: 2.15rem;
+    --rdp-day_button-height: 2.15rem;
+    --rdp-nav_button-width: 1.75rem;
+    --rdp-nav_button-height: 1.75rem;
+    color: var(--primary-text);
+    font-size: 0.8rem;
+  }
+}

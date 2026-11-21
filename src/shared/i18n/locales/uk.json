@@ -364,7 +364,6 @@
     "list_desc": "Відкриті замовлення з усіх столів",
     "list_empty": "Зараз немає відкритих замовлень",
     "list_load_error": "Не вдалося завантажити замовлення",
-    "refresh": "Оновити",
     "history_link": "Історія",
     "table_label": "Стіл №{{id}}",
     "order_number": "Замовлення №{{id}}",
@@ -438,17 +437,14 @@
     "close_manual_confirm": "Закрити замовлення",
     "history_title": "Історія замовлень",
     "history_desc": "Минулі та поточні замовлення з фільтрами",
-    "history_status_label": "Статус замовлення",
     "history_filter": {
       "ALL": "Усі",
       "OPENED": "Відкриті",
       "CLOSED": "Закриті"
     },
-    "history_from": "Від",
-    "history_to": "До",
     "history_empty": "Немає замовлень за вибраними фільтрами",
     "history_load_error": "Не вдалося завантажити історію замовлень",
-    "col_order": "Замовлення",
+    "col_order": "№",
     "col_table": "Стіл",
     "col_status": "Статус",
     "col_opened": "Відкрито",
@@ -463,7 +459,6 @@
     "guest_mine": "Мої позиції",
     "guest_mine_empty": "Ви ще нічого не додали",
     "guest_other": "Гість №{{id}} (за вашим столом)",
-    "guest_empty": "Замовлення ще немає. Відкрийте меню й додайте страву.",
     "guest_open_menu": "Відкрити меню",
     "guest_load_error": "Не вдалося завантажити ваше замовлення",
     "guest_add_more": "Додати ще",
@@ -488,6 +483,35 @@
     "guest_edit_comment_confirm": "Зберегти",
     "guest_edit_quantity": "Змінити кількість",
     "guest_edit_quantity_title": "Кількість",
-    "guest_add_comment": "Додати коментар"
+    "guest_add_comment": "Додати коментар",
+    "side_save": "Зберегти",
+    "side_close": "Закрити",
+    "items_filter_label": "Статус позицій",
+    "items_filter_empty": "Немає позицій з таким статусом",
+    "history_all_statuses": "Усі статуси",
+    "history_period": "Період",
+    "history_reset": "Скинути",
+    "reassign": "Передати іншому",
+    "reassign_title": "Передати замовлення",
+    "reassign_lead": "Оберіть працівника, який продовжить вести це замовлення. Підійдуть лише працівники з підтвердженою поштою.",
+    "reassign_pick": "Оберіть працівника",
+    "reassign_confirm": "Передати",
+    "reassign_success": "Замовлення передано",
+    "reassign_error": "Не вдалося передати замовлення",
+    "reassign_load_error": "Не вдалося завантажити працівників",
+    "payments_title": "Оплати",
+    "payments_empty": "Оплат ще немає",
+    "payment_status": {
+      "SUCCEEDED": "Оплачено",
+      "PENDING": "Очікує",
+      "FAILED": "Не вдалося",
+      "EXPIRED": "Прострочено"
+    },
+    "payment_method": {
+      "ONLINE": "Онлайн",
+      "CASH": "Готівка"
+    },
+    "payment_tip": "чайові {{amount}}",
+    "payments_load_error": "Не вдалося завантажити оплати"
   }
 }

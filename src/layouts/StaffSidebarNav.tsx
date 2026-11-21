@@ -1,5 +1,6 @@
 import {
   CalendarDays,
+  ClipboardList,
   Home,
   LogOut,
   SquareStack,
@@ -12,6 +13,7 @@ import {
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/context/useAuth";
+import { STAFF_ORDERS_PATH } from "@/shared/orders/constants";
 
 type NavItem = {
   to?: string;
@@ -28,8 +30,15 @@ export function StaffSidebarNav({ onNavigate }: StaffSidebarNavProps) {
   const { t } = useTranslation();
   const { isAdmin, logout } = useAuth();
 
+  const ordersItem: NavItem = {
+    to: STAFF_ORDERS_PATH,
+    label: t("orders.nav_title"),
+    icon: ClipboardList,
+  };
+
   const items: NavItem[] = isAdmin
     ? [
+        ordersItem,
         {
           to: "/staff/users",
           label: t("admin.users_title"),
@@ -62,6 +71,7 @@ export function StaffSidebarNav({ onNavigate }: StaffSidebarNavProps) {
         },
       ]
     : [
+        ordersItem,
         {
           to: "/staff/menu",
           label: t("admin.menu_title"),

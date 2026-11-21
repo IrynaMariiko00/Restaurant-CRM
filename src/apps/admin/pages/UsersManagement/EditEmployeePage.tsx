@@ -38,13 +38,13 @@ export const EditEmployeePage = () => {
         <PageLoader />
       ) : loadError ? (
         <div className="register-employee">
-          <p className="text-center text-sm text-[var(--error-color)]">
+          <p className="text-center error-text">
             {loadError}
           </p>
           <div className="register-employee__footer">
             <Link
               to="/staff/users"
-              className="text-sm font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+              className="btn-link text-sm"
             >
               {t("admin.back_to_users")}
             </Link>
@@ -57,7 +57,7 @@ export const EditEmployeePage = () => {
               {t("admin.edit_employee_self_note")}{" "}
               <Link
                 to="/staff/profile"
-                className="font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+                className="btn-link"
               >
                 {t("staff.profile_title")}
               </Link>
@@ -136,7 +136,7 @@ export const EditEmployeePage = () => {
                   />
                 </div>
 
-                <label className="register-employee__admin flex cursor-pointer items-center gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3.5">
+                <label className="register-employee__admin check-card">
                   <input
                     type="checkbox"
                     checked={form.isAdmin}
@@ -149,7 +149,7 @@ export const EditEmployeePage = () => {
                 </label>
 
                 {!isSelf && (
-                  <label className="register-employee__admin flex cursor-pointer items-center gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3.5">
+                  <label className="register-employee__admin check-card">
                     <input
                       type="checkbox"
                       checked={form.isDeleted}
@@ -168,7 +168,7 @@ export const EditEmployeePage = () => {
           <div className="register-employee__footer">
             <Link
               to="/staff/users"
-              className="text-sm font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+              className="btn-link text-sm"
             >
               {t("admin.back_to_users")}
             </Link>

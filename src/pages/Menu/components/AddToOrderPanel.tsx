@@ -1,8 +1,9 @@
-import { Loader2, Minus, Plus, ShoppingBag } from "lucide-react";
+import { Loader2, ShoppingBag } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { createIdempotencyKey, ordersApi } from "@/api/orders";
 import { useFeedback } from "@/context/useFeedback";
+import { QuantityStepper } from "@/shared/orders/QuantityStepper";
 import type { MenuItem } from "@/types/menuItem";
 
 type AddToOrderPanelProps = {
@@ -55,8 +56,6 @@ export function AddToOrderPanel({ item }: AddToOrderPanelProps) {
       setQuantity(1);
       setComment("");
       feedback.success(t("orders.guest_add_success"));
-    } catch {
-      setError(t("orders.guest_add_error"));
     } finally {
       setIsSubmitting(false);
     }
@@ -65,27 +64,13 @@ export function AddToOrderPanel({ item }: AddToOrderPanelProps) {
   return (
     <section className="add-to-order">
       <div className="add-to-order__row">
-        <div className="order-item__qty">
-          <button
-            type="button"
-            className="order-qty-btn"
-            disabled={isSubmitting || quantity <= 1}
-            aria-label={t("orders.qty_decrease")}
-            onClick={() => setQuantity((value) => value - 1)}
-          >
-            <Minus className="h-3.5 w-3.5" aria-hidden />
-          </button>
-          <span className="order-qty-value">{quantity}</span>
-          <button
-            type="button"
-            className="order-qty-btn"
-            disabled={isSubmitting || quantity >= maxQuantity}
-            aria-label={t("orders.qty_increase")}
-            onClick={() => setQuantity((value) => value + 1)}
-          >
-            <Plus className="h-3.5 w-3.5" aria-hidden />
-          </button>
-        </div>
+        <QuantityStepper
+          variant="responsive"
+          value={quantity}
+          max={maxQuantity}
+          disabled={isSubmitting}
+          onChange={setQuantity}
+        />
 
         <button
           type="button"

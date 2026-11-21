@@ -142,7 +142,7 @@ export function DiningTableListItem({
               aria-label={t("common.waiting")}
             />
           ) : qrError ? (
-            <p className="text-sm text-[var(--error-color)]">{qrError}</p>
+            <p className="error-text">{qrError}</p>
           ) : qrUrl ? (
             <img
               src={qrUrl}

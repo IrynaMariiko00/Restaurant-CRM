@@ -64,14 +64,14 @@ export const SetPasswordPage = ({ flow }: SetPasswordPageProps) => {
         footer={
           <Link
             to="/login"
-            className="font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+            className="btn-link"
           >
             {t("email_action.back_to_login")}
           </Link>
         }
       >
         <div className="rounded-[24px] border border-[var(--border-color)] bg-[var(--bg-light)] p-6 text-center shadow-sm">
-          <p className="text-sm text-[var(--error-color)]">
+          <p className="error-text">
             {t("email_action.invalid_link_hint")}
           </p>
         </div>
@@ -86,7 +86,7 @@ export const SetPasswordPage = ({ flow }: SetPasswordPageProps) => {
       footer={
         <Link
           to="/login"
-          className="font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+          className="btn-link"
         >
           {t("email_action.back_to_login")}
         </Link>

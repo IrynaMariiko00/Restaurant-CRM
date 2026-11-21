@@ -53,10 +53,10 @@ export const GuestTableJoinPage = () => {
   if (error) {
     return (
       <main className="flex min-h-svh flex-col items-center justify-center gap-4 bg-[var(--bg-primary)] px-6 text-center">
-        <p className="text-sm text-[var(--error-color)]">{error}</p>
+        <p className="error-text">{error}</p>
         <Link
           to="/"
-          className="text-sm font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+          className="btn-link text-sm"
         >
           {t("guest.table_join_back")}
         </Link>

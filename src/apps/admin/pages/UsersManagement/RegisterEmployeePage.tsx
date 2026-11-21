@@ -96,7 +96,7 @@ export const RegisterEmployeePage = () => {
                 />
               </div>
 
-              <label className="register-employee__admin flex cursor-pointer items-center gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3.5">
+              <label className="register-employee__admin check-card">
                 <input
                   type="checkbox"
                   checked={form.isAdmin}
@@ -114,7 +114,7 @@ export const RegisterEmployeePage = () => {
         <div className="register-employee__footer">
           <Link
             to="/staff/users"
-            className="text-sm font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+            className="btn-link text-sm"
           >
             {t("admin.back_to_users")}
           </Link>

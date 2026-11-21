@@ -61,7 +61,7 @@ export const FinalizeEmailChangePage = () => {
       footer={
         <Link
           to="/login"
-          className="font-medium text-[var(--color-violet-blue)] underline-offset-2 hover:underline"
+          className="btn-link"
         >
           {t("email_action.back_to_login")}
         </Link>

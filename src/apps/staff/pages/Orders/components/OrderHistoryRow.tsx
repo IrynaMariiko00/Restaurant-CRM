@@ -1,7 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { staffOrderPath } from "@/shared/orders/constants";
-import { formatOrderDateTime } from "@/shared/orders/orderItems";
+import {
+  formatOrderDateTime,
+  getEmployeeLabel,
+} from "@/shared/orders/orderItems";
 import type { Order } from "@/types/order";
 
 type OrderHistoryRowProps = {
@@ -38,7 +41,7 @@ export function OrderHistoryRow({ order }: OrderHistoryRowProps) {
       </td>
       <td>{formatOrderDateTime(order.createdAt, language)}</td>
       <td>{formatOrderDateTime(order.closedAt, language)}</td>
-      <td>#{order.employeeId}</td>
+      <td>{getEmployeeLabel(order)}</td>
     </tr>
   );
 }

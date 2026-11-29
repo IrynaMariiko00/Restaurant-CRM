@@ -10,6 +10,7 @@ export type MenuItemFormValues = {
   isAllergenic: boolean;
   isVegetarian: boolean;
   isVegan: boolean;
+  isAvailable: boolean;
   maxQuantityPerPerson: string;
   weightGrams: string;
   price: string;
@@ -40,6 +41,7 @@ export const emptyMenuItemForm: MenuItemFormValues = {
   isAllergenic: false,
   isVegetarian: false,
   isVegan: false,
+  isAvailable: true,
   maxQuantityPerPerson: "",
   weightGrams: "",
   price: "",
@@ -118,6 +120,7 @@ export function menuItemToFormValues(item: MenuItem): MenuItemFormValues {
     isAllergenic: item.isAllergenic,
     isVegetarian: item.isVegetarian,
     isVegan: item.isVegan,
+    isAvailable: item.isAvailable !== false,
     maxQuantityPerPerson:
       item.maxQuantityPerPerson != null
         ? String(item.maxQuantityPerPerson)

@@ -1,7 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { staffOrderPath } from "@/shared/orders/constants";
-import { formatOrderDateTime } from "@/shared/orders/orderItems";
+import {
+  formatOrderDateTime,
+  getEmployeeLabel,
+} from "@/shared/orders/orderItems";
 import type { Order } from "@/types/order";
 
 type OrderCardProps = {
@@ -15,7 +18,7 @@ export function OrderCard({ order }: OrderCardProps) {
   const meta = [
     t("orders.order_number", { id: order.id }),
     `${t("orders.opened_at")}: ${formatOrderDateTime(order.createdAt, language)}`,
-    t("orders.employee_label", { id: order.employeeId }),
+    t("orders.employee_label", { name: getEmployeeLabel(order) }),
   ];
 
   return (

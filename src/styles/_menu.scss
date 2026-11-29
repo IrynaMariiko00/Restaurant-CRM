@@ -435,6 +435,10 @@
 
   &--hidden {
     opacity: 0.55;
+
+    .menu-dish__link {
+      filter: grayscale(1);
+    }
   }
 }
 

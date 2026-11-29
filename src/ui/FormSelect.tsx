@@ -6,6 +6,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { useDismiss } from "@/hooks/useDismiss";
 
 export type FormSelectOption = {
@@ -18,6 +19,7 @@ type FormSelectProps = {
   value: string;
   options: FormSelectOption[];
   placeholder: string;
+  searchable?: boolean;
   disabled?: boolean;
   required?: boolean;
   error?: boolean;
@@ -27,11 +29,16 @@ type FormSelectProps = {
   onChange: (value: string) => void;
 };
 
+function normalizeSearch(value: string) {
+  return value.toLowerCase().replace(/[_/\s]+/g, " ").trim();
+}
+
 export function FormSelect({
   id,
   value,
   options,
   placeholder,
+  searchable = false,
   disabled = false,
   required = false,
   error = false,
@@ -40,18 +47,36 @@ export function FormSelect({
   "aria-required": ariaRequired,
   onChange,
 }: FormSelectProps) {
+  const { t } = useTranslation();
   const generatedId = useId();
   const selectId = id ?? generatedId;
   const listId = `${selectId}-listbox`;
   const rootRef = useRef<HTMLDivElement>(null);
   const [isOpenState, setOpen] = useState(false);
   const open = isOpenState && !disabled;
+  const [query, setQuery] = useState("");
+
+  const needle = normalizeSearch(query);
+  const visibleOptions = needle
+    ? options.filter((option) => normalizeSearch(option.label).includes(needle))
+    : options;
 
   const selected = options.find((option) => option.value === value);
   const displayLabel = selected?.label || placeholder;
 
   const close = useCallback(() => setOpen(false), []);
   useDismiss(open, rootRef, close);
+
+  const openMenu = () => {
+    setQuery("");
+    setOpen(true);
+  };
+
+  const onSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    if (needle && visibleOptions.length > 0) pick(visibleOptions[0].value);
+  };
 
   const pick = (next: string) => {
     onChange(next);
@@ -62,7 +87,7 @@ export function FormSelect({
     if (disabled) return;
     if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      setOpen(true);
+      openMenu();
     }
   };
 
@@ -83,7 +108,9 @@ export function FormSelect({
         aria-controls={listId}
         aria-required={ariaRequired ?? required}
         onClick={() => {
-          if (!disabled) setOpen((prev) => !prev);
+          if (disabled) return;
+          if (open) close();
+          else openMenu();
         }}
         onKeyDown={onTriggerKeyDown}
       >
@@ -99,18 +126,39 @@ export function FormSelect({
 
       {open && (
         <ul id={listId} className="form-select__menu" role="listbox" tabIndex={-1}>
-          <li role="presentation">
-            <button
-              type="button"
-              role="option"
-              className={`form-select__option${!value ? " form-select__option--active" : ""}`}
-              aria-selected={!value}
-              onClick={() => pick("")}
-            >
-              {placeholder}
-            </button>
-          </li>
-          {options.map((option) => {
+          {searchable ? (
+            <li role="presentation" className="form-select__search">
+              <input
+                type="search"
+                className="form-input"
+                value={query}
+                placeholder={t("common.search")}
+                aria-label={t("common.search")}
+                autoComplete="off"
+                autoFocus
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={onSearchKeyDown}
+              />
+            </li>
+          ) : (
+            <li role="presentation">
+              <button
+                type="button"
+                role="option"
+                className={`form-select__option${!value ? " form-select__option--active" : ""}`}
+                aria-selected={!value}
+                onClick={() => pick("")}
+              >
+                {placeholder}
+              </button>
+            </li>
+          )}
+          {visibleOptions.length === 0 && (
+            <li role="presentation" className="form-select__empty">
+              {t("common.nothing_found")}
+            </li>
+          )}
+          {visibleOptions.map((option) => {
             const active = option.value === value;
             return (
               <li key={option.value} role="presentation">

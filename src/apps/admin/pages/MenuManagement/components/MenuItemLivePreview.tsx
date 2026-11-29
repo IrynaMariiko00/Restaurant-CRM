@@ -65,6 +65,7 @@ export function MenuItemLivePreview({
         <MenuDishFlags
           item={{
             isAllergenic: form.isAllergenic,
+            isAvailable: form.isAvailable,
             isVegetarian: form.isVegetarian,
             isVegan: form.isVegan,
           }}

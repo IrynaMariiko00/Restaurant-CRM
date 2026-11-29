@@ -1,5 +1,6 @@
 import type {
   GuestOrderItems,
+  Order,
   OrderItem,
   OrderItemEmployeeStatus,
   OrderItemFulfillmentStatus,
@@ -71,6 +72,11 @@ export function countOrderItems(items: OrderItem[]) {
   return items
     .filter(isActive)
     .reduce((count, item) => count + item.quantity, 0);
+}
+
+export function getEmployeeLabel(order: Order) {
+  if (order.employeeName) return order.employeeName;
+  return order.employeeId != null ? `#${order.employeeId}` : "—";
 }
 
 export function formatOrderDateTime(value: string | null, language?: string) {

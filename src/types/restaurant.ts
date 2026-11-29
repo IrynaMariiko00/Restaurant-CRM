@@ -20,4 +20,8 @@ export type RestaurantUpdateParams = {
   confirmMenuPrices?: boolean;
 };
 
+export type RestaurantTimeZoneRequest = {
+  timeZone: string;
+};
+
 export type RestaurantResponse = BaseResponse<Restaurant>;

@@ -65,7 +65,8 @@ export interface Order {
   uuid: string;
   orderStatus: OrderStatus;
   diningTableId: number;
-  employeeId: number;
+  employeeId: number | null;
+  employeeName?: string | null;
   createdAt: string;
   closedAt: string | null;
   orderItemsByGuests: GuestOrderItems[] | null;

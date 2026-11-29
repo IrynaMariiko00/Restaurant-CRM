@@ -13,11 +13,14 @@ const REGION_OPTIONS: { value: RestaurantRegion; labelKey: string }[] = [
   { value: "EUROPE", labelKey: "admin.restaurant_region_europe" },
 ];
 
+const TIME_ZONES = Intl.supportedValuesOf("timeZone");
+
 export const RestaurantSettingsPage = () => {
   const {
     restaurant,
     name,
     defaultRegion,
+    timeZone,
     logoPreviewUrl,
     backgroundPreviewUrl,
     fieldErrors,
@@ -28,6 +31,7 @@ export const RestaurantSettingsPage = () => {
     canSubmit,
     handleNameChange,
     handleRegionChange,
+    handleTimeZoneChange,
     handleLogoChange,
     handleBackgroundChange,
     handleSubmit,
@@ -100,6 +104,25 @@ export const RestaurantSettingsPage = () => {
                   />
                 </div>
 
+                <div className="form-field">
+                  <label className="form-label" htmlFor="restaurant-timezone">
+                    {t("admin.restaurant_timezone")}
+                  </label>
+                  <FormSelect
+                    id="restaurant-timezone"
+                    searchable
+                    value={timeZone}
+                    placeholder={t("admin.restaurant_timezone")}
+                    options={Array.from(
+                      new Set([timeZone, "Europe/Kyiv", ...TIME_ZONES]),
+                    )
+                      .filter(Boolean)
+                      .sort()
+                      .map((zone) => ({ value: zone, label: zone }))}
+                    onChange={handleTimeZoneChange}
+                  />
+                </div>
+
                 {restaurant && (
                   <ul className="restaurant-settings__meta">
                     <li>
@@ -113,10 +136,6 @@ export const RestaurantSettingsPage = () => {
                     <li>
                       <span>{t("admin.restaurant_payment")}</span>
                       <strong>{restaurant.paymentProvider}</strong>
-                    </li>
-                    <li>
-                      <span>{t("admin.restaurant_timezone")}</span>
-                      <strong>{restaurant.timeZone}</strong>
                     </li>
                   </ul>
                 )}

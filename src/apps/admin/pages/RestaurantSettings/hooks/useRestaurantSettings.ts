@@ -17,6 +17,7 @@ type FieldErrors = {
 type RestaurantSettingsSnapshot = {
   name: string;
   defaultRegion: RestaurantRegion;
+  timeZone: string;
   hasLogoFile: boolean;
   hasBackgroundFile: boolean;
 };
@@ -28,6 +29,7 @@ export function useRestaurantSettings() {
   const [name, setName] = useState("");
   const [defaultRegion, setDefaultRegion] =
     useState<RestaurantRegion>("UKRAINE");
+  const [timeZone, setTimeZone] = useState("");
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [backgroundFile, setBackgroundFile] = useState<File | null>(null);
   const [logoPreviewLocal, setLogoPreviewLocal] = useState<string | null>(null);
@@ -53,6 +55,7 @@ export function useRestaurantSettings() {
   const values: RestaurantSettingsSnapshot = {
     name,
     defaultRegion,
+    timeZone,
     hasLogoFile: logoFile != null,
     hasBackgroundFile: backgroundFile != null,
   };
@@ -60,6 +63,7 @@ export function useRestaurantSettings() {
     ? {
         name: restaurant.name ?? "",
         defaultRegion: restaurant.defaultRegion ?? "UKRAINE",
+        timeZone: restaurant.timeZone ?? "",
         hasLogoFile: false,
         hasBackgroundFile: false,
       }
@@ -96,6 +100,7 @@ export function useRestaurantSettings() {
         setRestaurant(response.data);
         setName(response.data.name ?? "");
         setDefaultRegion(response.data.defaultRegion ?? "UKRAINE");
+        setTimeZone(response.data.timeZone ?? "");
       } catch {
         if (!cancelled) setLoadError(t("admin.restaurant_load_error"));
       } finally {
@@ -126,6 +131,12 @@ export function useRestaurantSettings() {
 
   const handleRegionChange = (value: RestaurantRegion) => {
     setDefaultRegion(value);
+    setSubmitError(null);
+  };
+
+  const handleTimeZoneChange = (value: string) => {
+    if (!value) return;
+    setTimeZone(value);
     setSubmitError(null);
   };
 
@@ -206,9 +217,26 @@ export function useRestaurantSettings() {
         return;
       }
 
-      setRestaurant(response.data);
-      setName(response.data.name ?? "");
-      setDefaultRegion(response.data.defaultRegion ?? "UKRAINE");
+      let saved = response.data;
+      if (restaurant && timeZone !== restaurant.timeZone) {
+        const timeZoneResponse = await restaurantApi.updateTimeZone({
+          timeZone,
+        });
+        if (!timeZoneResponse.success || !timeZoneResponse.data) {
+          setRestaurant(saved);
+          setRestaurantProfileCache(saved);
+          setSubmitError(
+            timeZoneResponse.errors?.[0] ?? t("admin.restaurant_save_error"),
+          );
+          return;
+        }
+        saved = timeZoneResponse.data;
+      }
+
+      setRestaurant(saved);
+      setName(saved.name ?? "");
+      setDefaultRegion(saved.defaultRegion ?? "UKRAINE");
+      setTimeZone(saved.timeZone ?? "");
       setLogoFile(null);
       setBackgroundFile(null);
       setLogoPreviewLocal((prev) => {
@@ -219,7 +247,7 @@ export function useRestaurantSettings() {
         if (prev) URL.revokeObjectURL(prev);
         return null;
       });
-      setRestaurantProfileCache(response.data);
+      setRestaurantProfileCache(saved);
       feedback.success(t("admin.restaurant_save_success"));
     } catch {
       setSubmitError(t("admin.restaurant_save_error"));
@@ -254,6 +282,7 @@ export function useRestaurantSettings() {
     restaurant,
     name,
     defaultRegion,
+    timeZone,
     logoPreviewUrl,
     backgroundPreviewUrl,
     fieldErrors,
@@ -264,6 +293,7 @@ export function useRestaurantSettings() {
     canSubmit,
     handleNameChange,
     handleRegionChange,
+    handleTimeZoneChange,
     handleLogoChange,
     handleBackgroundChange,
     handleSubmit,

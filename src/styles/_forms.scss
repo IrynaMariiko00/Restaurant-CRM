@@ -269,6 +269,26 @@ select.form-input {
   overflow-y: auto;
 }
 
+.form-select__search {
+  position: sticky;
+  top: -0.35rem;
+  z-index: 1;
+  margin: -0.35rem -0.35rem 0.35rem;
+  padding: 0.35rem;
+  background: var(--bg-primary);
+
+  .form-input {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.875rem;
+  }
+}
+
+.form-select__empty {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.875rem;
+  color: var(--secondary-text);
+}
+
 .form-select__option {
   display: block;
   width: 100%;
@@ -317,6 +337,73 @@ select.form-input {
 .auth-form-card__submit {
   margin-top: 0.85rem;
   width: 100%;
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 1.4rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: var(--border-color);
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-violet-blue);
+    outline-offset: 2px;
+  }
+
+  &[aria-checked="true"] {
+    background: var(--color-violet-blue);
+
+    .switch__knob {
+      transform: translateX(1.1rem);
+    }
+  }
+
+  &::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+    z-index: 40;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.65rem;
+    background: var(--bg-primary);
+    color: var(--primary-text);
+    box-shadow: 0 8px 20px
+      color-mix(in srgb, var(--color-black, #0a0a0f), transparent 88%);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.15s ease,
+      visibility 0.15s ease;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.switch__knob {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
 }
 
 .check-card {

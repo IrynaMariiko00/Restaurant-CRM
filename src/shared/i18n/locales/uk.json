@@ -1,5 +1,7 @@
 {
   "common": {
+    "search": "Пошук",
+    "nothing_found": "Нічого не знайдено",
     "welcome": "Ласкаво просимо!",
     "scan_qr": "Будь ласка, відскануйте QR-код на столі ресторану",
     "scan_hint": "Наведіть камеру на код, щоб відкрити меню",
@@ -274,6 +276,8 @@
     "page_next": "Далі",
     "page_status": "{{page}} / {{pages}}",
     "unavailable": "Приховано",
+    "edit_is_available": "Доступна для замовлення",
+    "edit_is_unavailable": "Недоступна для замовлення",
     "allergenic": "Алерген",
     "vegetarian": "Вегетаріанське",
     "vegan": "Веганське",
@@ -373,7 +377,7 @@
     "table_label": "Стіл №{{id}}",
     "order_number": "Замовлення №{{id}}",
     "opened_at": "Відкрито",
-    "employee_label": "Працівник №{{id}}",
+    "employee_label": "Працівник: {{name}}",
     "status": {
       "OPENED": "Відкрите",
       "CLOSED": "Закрите"

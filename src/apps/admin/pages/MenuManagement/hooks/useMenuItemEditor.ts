@@ -180,7 +180,11 @@ export function useMenuItemEditor({
     try {
       const response =
         mode === "edit" && itemId != null
-          ? await menuItemsApi.updateMenuItem(itemId, payload, imageFile)
+          ? await menuItemsApi.updateMenuItem(
+              itemId,
+              { ...payload, isAvailable: form.isAvailable },
+              imageFile,
+            )
           : await menuItemsApi.createMenuItem(payload, imageFile);
 
       if (!response.success || !response.data) {

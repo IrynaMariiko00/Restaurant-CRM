@@ -81,6 +81,7 @@ export function MenuItemEditorForm({
       <MenuItemCopyFields form={form} setField={setField} />
 
       <MenuItemMetaFields
+        mode={mode}
         form={form}
         fieldErrors={fieldErrors}
         setField={setField}

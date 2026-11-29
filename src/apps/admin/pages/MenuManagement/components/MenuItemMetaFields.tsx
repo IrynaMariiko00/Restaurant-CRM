@@ -1,11 +1,14 @@
 import { useTranslation } from "react-i18next";
+import { Switch } from "@/ui/Switch";
 import type {
+  MenuItemEditorMode,
   MenuItemFormFieldErrors,
   MenuItemFormValues,
 } from "../hooks/menuItemForm";
 import { MenuItemFlagToggles } from "./MenuItemFlagToggles";
 
 type MenuItemMetaFieldsProps = {
+  mode: MenuItemEditorMode;
   form: MenuItemFormValues;
   fieldErrors: MenuItemFormFieldErrors;
   setField: <K extends keyof MenuItemFormValues>(
@@ -15,6 +18,7 @@ type MenuItemMetaFieldsProps = {
 };
 
 export function MenuItemMetaFields({
+  mode,
   form,
   fieldErrors,
   setField,
@@ -23,7 +27,21 @@ export function MenuItemMetaFields({
 
   return (
     <section className="menu-studio__section">
-      <h2>{t("menu.create_section_meta")}</h2>
+      <div className="flex items-start justify-between gap-3">
+        <h2>{t("menu.create_section_meta")}</h2>
+        {mode === "edit" && (
+          <Switch
+            checked={form.isAvailable}
+            label={t("menu.edit_is_available")}
+            tooltip={t(
+              form.isAvailable
+                ? "menu.edit_is_available"
+                : "menu.edit_is_unavailable",
+            )}
+            onChange={(checked) => setField("isAvailable", checked)}
+          />
+        )}
+      </div>
       <div className="menu-studio__grid menu-studio__grid--3">
         <div className="form-field">
           <label htmlFor="price" className="form-label">

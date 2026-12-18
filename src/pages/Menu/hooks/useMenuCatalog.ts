@@ -13,7 +13,7 @@ export type MenuCategorySection = {
   items: MenuItem[];
 };
 
-export function useMenuCatalog() {
+export function useMenuCatalog({ includeUnavailable = false } = {}) {
   const [sections, setSections] = useState<MenuCategorySection[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +40,10 @@ export function useMenuCatalog() {
 
         const itemsByChild = await Promise.all(
           childrenWithParent.map(async ({ child, parent }) => {
-            const items = await loadItemsForChild(child.id);
+            const items = await loadItemsForChild(
+              child.id,
+              includeUnavailable ? "all" : undefined,
+            );
             return { child, parent, items };
           }),
         );
@@ -75,7 +78,7 @@ export function useMenuCatalog() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [includeUnavailable]);
 
   const totalItems = useMemo(
     () => sections.reduce((sum, section) => sum + section.items.length, 0),

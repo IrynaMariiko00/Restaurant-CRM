@@ -1,5 +1,5 @@
 import type { MenuCategory } from "@/types/menuCategory";
-import type { MenuItem } from "@/types/menuItem";
+import type { MenuItem, MenuItemAvailability } from "@/types/menuItem";
 import { menuCategoriesApi } from "@/api/menuCategories";
 import { menuItemsApi } from "@/api/menuItems";
 
@@ -49,7 +49,10 @@ export async function loadAllParents() {
   });
 }
 
-export async function loadItemsForChild(childCategoryId: number) {
+export async function loadItemsForChild(
+  childCategoryId: number,
+  availability?: MenuItemAvailability,
+) {
   return fetchAllPages<MenuItem>(async (page, size) => {
     const response = await menuItemsApi.getMenuItemsByCategory(
       childCategoryId,
@@ -57,6 +60,7 @@ export async function loadItemsForChild(childCategoryId: number) {
         page,
         size,
         sort: "id,asc",
+        availability,
       },
     );
     if (!response.success || !response.data) return null;

@@ -53,7 +53,10 @@ export interface UpdateMenuItemRequest {
   childCategoryId?: number;
 }
 
+export type MenuItemAvailability = "all" | "available" | "unavailable";
+
 export interface MenuItemListParams {
+  availability?: MenuItemAvailability;
   page?: number;
   size?: number;
   sort?: string;

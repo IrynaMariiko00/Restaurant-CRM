@@ -17,9 +17,9 @@ export const MenuListPage = () => {
   const { t, i18n } = useTranslation();
   const { isAdmin } = useAuth();
   const { variant, itemTo, homeTo } = useMenuBrowse();
-  const { sections, totalItems, isLoading, error, removeItem } =
-    useMenuCatalog();
   const showManage = variant === "staff" && isAdmin;
+  const { sections, totalItems, isLoading, error, removeItem } =
+    useMenuCatalog({ includeUnavailable: showManage });
   const sectionIds = sections.map((section) => section.category.id);
   const {
     activeId,

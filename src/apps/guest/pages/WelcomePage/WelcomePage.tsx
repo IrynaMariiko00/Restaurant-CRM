@@ -1,12 +1,11 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useOutletContext } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useRestaurantProfile } from "@/hooks/useRestaurantProfile";
-import type { DiningTable } from "@/types/diningTable";
 
 export const WelcomePage: React.FC = () => {
   const { t } = useTranslation();
-  const { table } = useOutletContext<{ table: DiningTable }>();
+  const { tableId } = useParams<{ tableId: string }>();
   const { name, logoUrl, backgroundUrl } = useRestaurantProfile();
 
   return (
@@ -43,7 +42,7 @@ export const WelcomePage: React.FC = () => {
           )}
         </div>
         <span className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-text)]">
-          {t("guest.table_welcome", { id: table.id })}
+          {t("guest.table_welcome", { id: tableId })}
         </span>
         <h1 className="text-3xl font-extrabold tracking-tight text-[var(--primary-text)]">
           {name ?? t("guest.restaurant_fallback")}

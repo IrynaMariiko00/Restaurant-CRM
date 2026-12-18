@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import {
   flattenOrderItems,
+  getFulfillmentStatus,
+  isItemPaid,
   isItemEditable,
   sumOrderItems,
 } from "@/shared/orders/orderItems";
@@ -13,8 +15,12 @@ import { ConfirmDialog } from "@/ui/ConfirmDialog";
 import { PageLoader } from "@/ui/PageLoader";
 import { EditCommentDialog } from "./components/EditCommentDialog";
 import { EditQuantityDialog } from "./components/EditQuantityDialog";
+import { EmptyOrder } from "./components/EmptyOrder";
 import { GuestOrderItem, type GuestItemAction } from "./components/GuestOrderItem";
+import { PayDialog } from "./components/PayDialog";
 import { useGuestOrder } from "./hooks/useGuestOrder";
+
+const NO_ORDER_ERROR = /order not found/i;
 
 type PendingAction = { type: GuestItemAction; item: OrderItem };
 
@@ -25,6 +31,7 @@ export const GuestOrderPage = () => {
   const { current, isLoading, loadError, busyItemId, updateItem } =
     useGuestOrder();
   const [pending, setPending] = useState<PendingAction | null>(null);
+  const [isPaying, setPaying] = useState(false);
 
   const homeTo = `/table/${tableId}`;
   const menuTo = `${homeTo}/menu`;
@@ -52,9 +59,11 @@ export const GuestOrderPage = () => {
     return (
       <main className="guest-order">
         {header}
-        <p className="text-center error-text">
-          {loadError}
-        </p>
+        {loadError && !NO_ORDER_ERROR.test(loadError) ? (
+          <p className="text-center error-text">{loadError}</p>
+        ) : (
+          <EmptyOrder />
+        )}
         <Link to={menuTo} className="btn-accent guest-order__cta">
           {t("orders.guest_open_menu")}
         </Link>
@@ -67,6 +76,11 @@ export const GuestOrderPage = () => {
     groups.filter((group) => group.guestId === current.thisGuestId),
   );
   const others = groups.filter((group) => group.guestId !== current.thisGuestId);
+
+  const payable = mine.filter((item) => {
+    const status = getFulfillmentStatus(item);
+    return (status === "CONFIRMED" || status === "SERVED") && !isItemPaid(item);
+  });
 
   const applyChanges = async (changes: UpdateOrderItemRequest) => {
     if (!pending) return;
@@ -89,7 +103,7 @@ export const GuestOrderPage = () => {
   );
 
   return (
-    <main className="guest-order">
+    <main className="guest-order guest-order--filled">
       {header}
 
       <section className="order-guest">
@@ -110,25 +124,41 @@ export const GuestOrderPage = () => {
         </section>
       ))}
 
-      <div className="order-summary">
-        <div>
-          <p className="order-summary__label">{t("orders.guest_my_total")}</p>
-          <p className="order-summary__total">
-            {formatMoney(sumOrderItems(mine))}
+      <div className="guest-order__total">
+        <p className="order-summary__label">{t("orders.guest_my_total")}</p>
+        <p className="order-summary__total">
+          {formatMoney(sumOrderItems(mine))}
+        </p>
+        {others.length > 0 && (
+          <p className="order-summary__meta">
+            {t("orders.guest_table_total", {
+              total: formatMoney(sumOrderItems(flattenOrderItems(groups))),
+            })}
           </p>
-          {others.length > 0 && (
-            <p className="order-summary__meta">
-              {t("orders.guest_table_total", {
-                total: formatMoney(sumOrderItems(flattenOrderItems(groups))),
-              })}
-            </p>
-          )}
-        </div>
-        <Link to={menuTo} className="btn-accent">
-          {t("orders.guest_add_more")}
-        </Link>
+        )}
       </div>
 
+      <div className="guest-order__actions">
+        <Link
+          to={menuTo}
+          className={payable.length > 0 ? "btn-ghost" : "btn-accent"}
+        >
+          {t("orders.guest_add_more")}
+        </Link>
+        {payable.length > 0 && (
+          <button
+            type="button"
+            className="btn-accent"
+            onClick={() => setPaying(true)}
+          >
+            {t("payments.pay")}
+          </button>
+        )}
+      </div>
+
+      {isPaying && (
+        <PayDialog items={payable} onClose={() => setPaying(false)} />
+      )}
       {pending?.type === "quantity" && (
         <EditQuantityDialog
           item={pending.item}

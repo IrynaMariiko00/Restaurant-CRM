@@ -1,9 +1,8 @@
-import { diningTablesApi } from "@/api/diningTables";
-import type { DiningTable } from "@/types/diningTable";
+import { ordersApi } from "@/api/orders";
+import { GuestCartButton } from "@/apps/guest/components/GuestCartButton";
 import { PageLoader } from "@/ui/PageLoader";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ShoppingBag } from "lucide-react";
 import { Link, Outlet, useLocation, useParams } from "react-router-dom";
 
 export const GuestLayout = () => {
@@ -11,7 +10,7 @@ export const GuestLayout = () => {
   const { tableId } = useParams<{ tableId: string }>();
   const { pathname } = useLocation();
   const isOrderPage = pathname.endsWith("/order");
-  const [table, setTable] = useState<DiningTable | null>(null);
+  const [isReady, setIsReady] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,21 +29,23 @@ export const GuestLayout = () => {
       setError(null);
 
       try {
-        const response = await diningTablesApi.getDiningTable(id, {
-          activeRequired: true,
-        });
+        const response = await ordersApi.getGuestCurrentOrder();
         if (cancelled) return;
 
-        if (!response.success || !response.data) {
-          setTable(null);
+        if (
+          !response.success ||
+          !response.data ||
+          response.data.order.diningTableId !== id
+        ) {
+          setIsReady(false);
           setError(response.errors?.[0] ?? t("guest.table_unavailable"));
           return;
         }
 
-        setTable(response.data);
+        setIsReady(true);
       } catch {
         if (!cancelled) {
-          setTable(null);
+          setIsReady(false);
           setError(t("guest.table_unavailable"));
         }
       } finally {
@@ -66,7 +67,7 @@ export const GuestLayout = () => {
     );
   }
 
-  if (error || !table) {
+  if (error || !isReady) {
     return (
       <div className="guest-layout-wrapper flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
         <p className="error-text">
@@ -84,12 +85,9 @@ export const GuestLayout = () => {
 
   return (
     <div className="guest-layout-wrapper">
-      <Outlet context={{ table }} />
+      <Outlet />
       {!isOrderPage && (
-        <Link to={`/table/${tableId}/order`} className="guest-cart-fab">
-          <ShoppingBag className="h-5 w-5" aria-hidden />
-          {t("orders.guest_cart")}
-        </Link>
+        <GuestCartButton to={`/table/${tableId}/order`} />
       )}
     </div>
   );

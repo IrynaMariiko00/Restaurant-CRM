@@ -11,6 +11,7 @@ export type ConfirmDialogProps = {
   tone?: "default" | "danger";
   align?: "start" | "center";
   size?: "default" | "wide";
+  stackedActions?: boolean;
   isLoading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -25,6 +26,7 @@ export function ConfirmDialog({
   tone = "default",
   align = "start",
   size = "default",
+  stackedActions = false,
   isLoading = false,
   onConfirm,
   onCancel,
@@ -92,11 +94,15 @@ export function ConfirmDialog({
             {description}
           </div>
         )}
-        <div className="confirm-dialog__actions">
+        <div
+          className={`confirm-dialog__actions${
+            stackedActions ? " confirm-dialog__actions--stacked" : ""
+          }`}
+        >
           <button
             ref={cancelRef}
             type="button"
-            className="btn-ghost btn-block"
+            className={`btn-ghost btn-block${stackedActions ? " btn-sm" : ""}`}
             disabled={isLoading}
             onClick={onCancel}
           >
@@ -104,7 +110,9 @@ export function ConfirmDialog({
           </button>
           <button
             type="button"
-            className={`${tone === "danger" ? "btn-danger" : "btn-accent"} btn-block`}
+            className={`${tone === "danger" ? "btn-danger" : "btn-accent"} btn-block${
+              stackedActions ? " btn-sm" : ""
+            }`}
             disabled={isLoading}
             onClick={onConfirm}
           >

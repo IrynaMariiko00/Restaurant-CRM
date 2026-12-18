@@ -6,12 +6,14 @@ import { formatMenuPrice, getMenuItemCopy } from "@/shared/menu/itemCopy";
 import { MenuDishCardMenu } from "./MenuDishCardMenu";
 import { MenuDishFlags } from "./MenuDishFlags";
 import { MenuDishImage } from "./MenuDishImage";
+import { MenuDishQuickAdd } from "./MenuDishQuickAdd";
 
 type MenuDishCardProps = {
   item: MenuItem;
   to: string;
   editTo?: string;
   onDelete?: () => void;
+  quickAdd?: boolean;
 };
 
 export const MenuDishCard = ({
@@ -19,6 +21,7 @@ export const MenuDishCard = ({
   to,
   editTo,
   onDelete,
+  quickAdd = false,
 }: MenuDishCardProps) => {
   const { t, i18n } = useTranslation();
   const { restaurant } = useRestaurantProfile();
@@ -38,6 +41,9 @@ export const MenuDishCard = ({
     >
       {showActions && editTo && onDelete && (
         <MenuDishCardMenu editTo={editTo} onDelete={onDelete} />
+      )}
+      {quickAdd && !hidden && (
+        <MenuDishQuickAdd itemId={item.id} name={name} />
       )}
       <Link to={to} className="menu-dish__link">
         <MenuDishImage

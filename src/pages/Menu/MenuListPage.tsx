@@ -164,6 +164,7 @@ export const MenuListPage = () => {
                           key={item.id}
                           item={item}
                           to={itemTo(item.id)}
+                          quickAdd={variant === "table"}
                           editTo={
                             showManage
                               ? `/staff/menu/${item.id}/edit`

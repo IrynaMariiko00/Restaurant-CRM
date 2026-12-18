@@ -1,3 +1,4 @@
+import { RefreshCw } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { ordersApi } from "@/api/orders";
@@ -5,14 +6,9 @@ import { useResource } from "@/hooks/useResource";
 import { STAFF_REFRESH_MS } from "@/shared/orders/constants";
 import { formatOrderDateTime } from "@/shared/orders/orderItems";
 import { useOrderMoney } from "@/shared/orders/useOrderMoney";
-import type { Payment, PaymentStatus } from "@/types/payment";
-
-const BADGE_BY_STATUS: Record<PaymentStatus, string> = {
-  SUCCEEDED: "paid",
-  PENDING: "pending",
-  FAILED: "canceled",
-  EXPIRED: "canceled",
-};
+import { PaymentStatusBadge } from "@/shared/payments/PaymentStatusBadge";
+import { canSyncPayment, useSyncPayment } from "@/shared/payments/useSyncPayment";
+import type { Payment } from "@/types/payment";
 
 type OrderPaymentsProps = {
   orderId: number;
@@ -31,13 +27,26 @@ export function OrderPayments({ orderId }: OrderPaymentsProps) {
       }),
     [orderId],
   );
-  const { data, isLoading, error } = useResource({
+  const { data, setData, isLoading, error } = useResource({
     fetcher,
     errorMessage: t("orders.payments_load_error"),
     refreshMs: STAFF_REFRESH_MS,
   });
 
   const payments: Payment[] = data?.items ?? [];
+
+  const { syncingId, sync } = useSyncPayment((synced) => {
+    setData((prev) =>
+      prev
+        ? {
+            ...prev,
+            items: prev.items.map((item) =>
+              item.paymentId === synced.paymentId ? synced : item,
+            ),
+          }
+        : prev,
+    );
+  });
 
   return (
     <section className="order-guest order-guest--card">
@@ -50,30 +59,44 @@ export function OrderPayments({ orderId }: OrderPaymentsProps) {
         <ul className="order-items order-items--plain">
           {payments.map((payment) => (
             <li key={payment.paymentId} className="order-line">
-              <div className="order-line__title">
-                <p className="order-item__name">
-                  {t(`orders.payment_method.${payment.method}`)}
+              <div className="order-line__head">
+                <div className="order-line__title">
+                  <p className="order-item__name">
+                    {t(`orders.payment_method.${payment.method}`)}
+                  </p>
+                  <PaymentStatusBadge status={payment.status} />
+                </div>
+                <p className="order-line__price whitespace-nowrap text-base font-bold">
+                  {formatMoney(
+                    payment.orderAmount + payment.tipAmount,
+                    payment.currency,
+                  )}
                 </p>
-                <span
-                  className={`order-badge order-badge--${BADGE_BY_STATUS[payment.status]}`}
-                >
-                  {t(`orders.payment_status.${payment.status}`)}
-                </span>
               </div>
-              <div className="order-line__summary">
-                <p className="order-line__price">
-                  {formatMoney(payment.orderAmount + payment.tipAmount, payment.currency)}
-                </p>
-                {payment.tipAmount > 0 && (
-                  <span className="order-line__qty">
-                    {t("orders.payment_tip", {
-                      amount: formatMoney(payment.tipAmount, payment.currency),
-                    })}
-                  </span>
-                )}
+              <div className="order-line__foot">
                 <span className="order-line__qty">
                   {formatOrderDateTime(payment.createdAt, language)}
+                  {payment.tipAmount > 0 &&
+                    ` · ${t("orders.payment_tip", {
+                      amount: formatMoney(payment.tipAmount, payment.currency),
+                    })}`}
                 </span>
+                {canSyncPayment(payment) && (
+                  <button
+                    type="button"
+                    className="btn-ghost btn-sm inline-flex items-center gap-1.5 whitespace-nowrap"
+                    disabled={syncingId === payment.paymentId}
+                    onClick={() => void sync(payment.paymentId)}
+                  >
+                    <RefreshCw
+                      className={`h-3.5 w-3.5${
+                        syncingId === payment.paymentId ? " animate-spin" : ""
+                      }`}
+                      aria-hidden
+                    />
+                    {t("payments.sync")}
+                  </button>
+                )}
               </div>
             </li>
           ))}

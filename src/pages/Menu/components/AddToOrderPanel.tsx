@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { createIdempotencyKey, ordersApi } from "@/api/orders";
 import { useFeedback } from "@/context/useFeedback";
+import { emitGuestOrderChange } from "@/shared/orders/guestOrderEvents";
 import { QuantityStepper } from "@/shared/orders/QuantityStepper";
 import type { MenuItem } from "@/types/menuItem";
 
@@ -53,6 +54,7 @@ export function AddToOrderPanel({ item }: AddToOrderPanelProps) {
       }
 
       attemptRef.current = null;
+      if (response.data) emitGuestOrderChange(response.data);
       setQuantity(1);
       setComment("");
       feedback.success(t("orders.guest_add_success"));

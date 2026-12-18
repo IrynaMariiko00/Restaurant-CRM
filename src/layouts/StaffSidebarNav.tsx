@@ -1,6 +1,7 @@
 import {
   CalendarDays,
   ClipboardList,
+  CreditCard,
   Home,
   LogOut,
   SquareStack,
@@ -39,6 +40,11 @@ export function StaffSidebarNav({ onNavigate }: StaffSidebarNavProps) {
   const items: NavItem[] = isAdmin
     ? [
         ordersItem,
+        {
+          to: "/staff/payments",
+          label: t("payments.title"),
+          icon: CreditCard,
+        },
         {
           to: "/staff/users",
           label: t("admin.users_title"),

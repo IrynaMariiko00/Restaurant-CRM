@@ -15,6 +15,7 @@ import { MenuItemEditorPage } from "@/apps/admin/pages/MenuManagement/MenuItemEd
 import { OrderDetailPage } from "@/apps/staff/pages/Orders/OrderDetailPage";
 import { OrdersHistoryPage } from "@/apps/staff/pages/Orders/OrdersHistoryPage";
 import { OrdersListPage } from "@/apps/staff/pages/Orders/OrdersListPage";
+import { PaymentsPage } from "@/apps/admin/pages/Payments/PaymentsPage";
 import { MenuListPage } from "@/pages/Menu/MenuListPage";
 import { MenuItemDetailPage } from "@/pages/Menu/MenuItemDetailPage";
 
@@ -49,6 +50,7 @@ export const StaffApp = () => {
             <Route path="users/:id" element={<EditEmployeePage />} />
             <Route path="tables" element={<TablesManagementPage />} />
             <Route path="restaurant" element={<RestaurantSettingsPage />} />
+            <Route path="payments" element={<PaymentsPage />} />
             <Route path="schedule" element={<ScheduleManagementPage />} />
           </Route>
 

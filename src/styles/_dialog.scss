@@ -87,6 +87,12 @@
   margin-top: 1.35rem;
 }
 
+.confirm-dialog__actions--stacked {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+}
+
 @keyframes confirm-dialog-rise {
   from {
     opacity: 0;

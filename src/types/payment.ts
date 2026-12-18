@@ -25,6 +25,42 @@ export interface Payment {
   refundStatus: "REQUESTED" | "PENDING" | "SUCCEEDED" | "FAILED" | "UNKNOWN" | null;
 }
 
+export type RefundStatus =
+  | "REQUESTED"
+  | "PENDING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "UNKNOWN";
+
+export interface Refund {
+  id: number;
+  paymentId: number;
+  status: RefundStatus;
+  amount: number;
+  currency: "UAH" | "EUR" | null;
+  providerRefundId: string | null;
+  error: string | null;
+  reason: string | null;
+  createdAt: string;
+  completedAt: string | null;
+}
+
+export interface RefundRequest {
+  reason: string;
+  confirmCashReturned?: boolean;
+}
+
+export type PaymentResolutionAction = "CONFIRM_NOT_CHARGED" | "ACKNOWLEDGE";
+
+export interface ResolvePaymentRequest {
+  action: PaymentResolutionAction;
+  evidence: string;
+}
+
+export interface LinkInvoiceRequest {
+  invoiceId: string;
+}
+
 export interface PaymentRequest {
   orderItemsIds: number[];
   tipAmount?: number;
@@ -41,5 +77,6 @@ export interface PaymentListData {
   meta: { page: number; size: number; total: number };
 }
 
+export type RefundResponse = BaseResponse<Refund>;
 export type PaymentResponse = BaseResponse<Payment>;
 export type PaymentListResponse = BaseResponse<PaymentListData>;

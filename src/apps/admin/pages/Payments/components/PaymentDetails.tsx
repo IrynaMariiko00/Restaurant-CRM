@@ -5,11 +5,13 @@ import { useOrderMoney } from "@/shared/orders/useOrderMoney";
 import { PaymentStatusBadge } from "@/shared/payments/PaymentStatusBadge";
 import { canSyncPayment } from "@/shared/payments/useSyncPayment";
 import type { Payment } from "@/types/payment";
+import { PaymentOperations } from "./PaymentOperations";
 
 type PaymentDetailsProps = {
   payment: Payment;
   isSyncing: boolean;
   onSync: () => void;
+  onPaymentChange: (payment: Payment) => void;
   onClose: () => void;
 };
 
@@ -17,6 +19,7 @@ export function PaymentDetails({
   payment,
   isSyncing,
   onSync,
+  onPaymentChange,
   onClose,
 }: PaymentDetailsProps) {
   const { t, i18n } = useTranslation();
@@ -44,7 +47,7 @@ export function PaymentDetails({
   ];
 
   return (
-    <aside className="order-side mb-4">
+    <aside className="order-side">
       <div className="order-side__head">
         <h2 className="order-side__title">
           {t("payments.details_title", { id: payment.paymentId })}
@@ -59,9 +62,11 @@ export function PaymentDetails({
         </button>
       </div>
 
-      <PaymentStatusBadge status={payment.status} />
+      <div>
+        <PaymentStatusBadge status={payment.status} />
+      </div>
 
-      <ul className="restaurant-settings__meta">
+      <ul className="order-side__fields">
         {rows
           .filter(([, value]) => value)
           .map(([key, value]) => (
@@ -71,6 +76,12 @@ export function PaymentDetails({
             </li>
           ))}
       </ul>
+
+      <PaymentOperations
+        key={payment.paymentId}
+        payment={payment}
+        onPaymentChange={onPaymentChange}
+      />
 
       {canSyncPayment(payment) && (
         <div className="order-side__actions">

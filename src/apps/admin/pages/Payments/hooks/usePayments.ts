@@ -43,7 +43,7 @@ export function usePayments() {
     }
   };
 
-  const { syncingId, sync } = useSyncPayment((payment) => {
+  const applyPayment = (payment: Payment) => {
     setSelected(payment);
     setData((prev) =>
       prev
@@ -55,7 +55,9 @@ export function usePayments() {
           }
         : prev,
     );
-  });
+  };
+
+  const { syncingId, sync } = useSyncPayment(applyPayment);
 
   return {
     view,
@@ -71,5 +73,6 @@ export function usePayments() {
     closePayment: () => setSelected(null),
     syncingId,
     sync,
+    applyPayment,
   };
 }

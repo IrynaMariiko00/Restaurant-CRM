@@ -36,6 +36,11 @@ export function useOrderDetail(orderId: number) {
   const applyGroups = (groups: GuestOrderItems[]) =>
     setData((prev) => prev && { ...prev, orderItemsByGuests: groups });
 
+  const refresh = async () => {
+    const response = await ordersApi.getOrder(orderId);
+    if (response.success && response.data) setData(response.data);
+  };
+
   const updateItem = async (
     itemId: number,
     changes: UpdateOrderItemEmployeeRequest,
@@ -47,6 +52,7 @@ export function useOrderDetail(orderId: number) {
         applyGroups(response.data);
       } else {
         feedback.error(response.errors?.[0] ?? t("orders.item_update_error"));
+        await refresh();
       }
     } finally {
       setIsUpdating(false);

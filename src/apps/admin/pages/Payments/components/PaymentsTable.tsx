@@ -25,7 +25,7 @@ export function PaymentsTable({ payments, onSelect }: PaymentsTableProps) {
 
   return (
     <div className="orders-table-wrap">
-      <table className="orders-table">
+      <table className="orders-table orders-table--auto">
         <thead>
           <tr>
             {COLUMNS.map((column) => (

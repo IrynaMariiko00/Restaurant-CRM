@@ -1,35 +1,69 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFeedback } from "@/context/useFeedback";
-import { ReviewForm } from "@/shared/reviews/ReviewForm";
 import {
   forgetPayment,
   getRememberedPayment,
 } from "@/shared/reviews/lastPayment";
+import { ReviewFields } from "@/shared/reviews/ReviewFields";
 import { useReviewEligibility } from "@/shared/reviews/useReviewEligibility";
+import { useReviewForm } from "@/shared/reviews/useReviewForm";
+import { ConfirmDialog } from "@/ui/ConfirmDialog";
 
 export function GuestReviewPrompt() {
-  const { t } = useTranslation();
-  const feedback = useFeedback();
   const [paymentId, setPaymentId] = useState(getRememberedPayment);
+  const [isDismissed, setIsDismissed] = useState(false);
   const { eligible } = useReviewEligibility(paymentId);
 
-  if (paymentId == null || !eligible) return null;
+  if (paymentId == null || !eligible || isDismissed) return null;
 
   return (
-    <section className="order-guest order-guest--card">
-      <h2 className="order-guest__title">{t("reviews.prompt_title")}</h2>
-      <div className="flex flex-col gap-3 p-4">
-        <p className="muted-text text-center">{t("reviews.prompt_lead")}</p>
-        <ReviewForm
-          paymentId={paymentId}
-          onSubmitted={() => {
-            forgetPayment();
-            setPaymentId(null);
-            feedback.success(t("reviews.thanks"));
-          }}
-        />
-      </div>
-    </section>
+    <ReviewDialog
+      paymentId={paymentId}
+      onSubmitted={() => {
+        forgetPayment();
+        setPaymentId(null);
+      }}
+      onClose={() => setIsDismissed(true)}
+    />
+  );
+}
+
+type ReviewDialogProps = {
+  paymentId: number;
+  onSubmitted: () => void;
+  onClose: () => void;
+};
+
+function ReviewDialog({ paymentId, onSubmitted, onClose }: ReviewDialogProps) {
+  const { t } = useTranslation();
+  const feedback = useFeedback();
+  const form = useReviewForm({
+    paymentId,
+    onSubmitted: () => {
+      onSubmitted();
+      feedback.success(t("reviews.thanks"));
+    },
+  });
+
+  return (
+    <ConfirmDialog
+      open
+      stackedActions
+      align="center"
+      title={t("reviews.prompt_title")}
+      description={
+        <div className="flex flex-col gap-4">
+          <p className="muted-text">{t("reviews.prompt_lead")}</p>
+          <ReviewFields form={form} />
+        </div>
+      }
+      confirmLabel={t("reviews.submit")}
+      cancelLabel={t("reviews.later")}
+      isLoading={form.isSubmitting}
+      confirmDisabled={!form.canSubmit}
+      onConfirm={() => void form.submit()}
+      onCancel={onClose}
+    />
   );
 }

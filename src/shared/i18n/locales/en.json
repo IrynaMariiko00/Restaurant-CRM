@@ -12,6 +12,7 @@
     "prompt_lead": "Rate your visit and leave a comment — it helps us improve",
     "comment_label": "Comment (optional)",
     "submit": "Send review",
+    "later": "Later",
     "thanks": "Thank you for your review!",
     "submit_error": "Could not send the review",
     "invite_copy": "Copy review link",

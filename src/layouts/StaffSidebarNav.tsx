@@ -72,9 +72,9 @@ export function StaffSidebarNav({ onNavigate }: StaffSidebarNavProps) {
           icon: Store,
         },
         {
+          to: "/staff/schedule",
           label: t("admin.schedule_title"),
           icon: CalendarDays,
-          disabled: true,
         },
         {
           to: "/staff/profile",

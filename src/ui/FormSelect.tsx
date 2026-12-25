@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import {
   useCallback,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -30,7 +31,10 @@ type FormSelectProps = {
 };
 
 function normalizeSearch(value: string) {
-  return value.toLowerCase().replace(/[_/\s]+/g, " ").trim();
+  return value
+    .toLowerCase()
+    .replace(/[_/\s]+/g, " ")
+    .trim();
 }
 
 export function FormSelect({
@@ -52,9 +56,21 @@ export function FormSelect({
   const selectId = id ?? generatedId;
   const listId = `${selectId}-listbox`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
   const [isOpenState, setOpen] = useState(false);
   const open = isOpenState && !disabled;
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    if (!open) return;
+    const menu = menuRef.current;
+    const active = menu?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (menu && active) {
+      const menuTop = menu.getBoundingClientRect().top;
+      const { top, height } = active.getBoundingClientRect();
+      menu.scrollTop += top - menuTop - (menu.clientHeight - height) / 2;
+    }
+  }, [open]);
 
   const needle = normalizeSearch(query);
   const visibleOptions = needle
@@ -85,7 +101,11 @@ export function FormSelect({
 
   const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;
-    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+    if (
+      event.key === "ArrowDown" ||
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
       event.preventDefault();
       openMenu();
     }
@@ -121,11 +141,21 @@ export function FormSelect({
         >
           {displayLabel}
         </span>
-        <ChevronDown className="form-select__chevron" aria-hidden strokeWidth={2.25} />
+        <ChevronDown
+          className="form-select__chevron"
+          aria-hidden
+          strokeWidth={2.25}
+        />
       </button>
 
       {open && (
-        <ul id={listId} className="form-select__menu" role="listbox" tabIndex={-1}>
+        <ul
+          ref={menuRef}
+          id={listId}
+          className="form-select__menu"
+          role="listbox"
+          tabIndex={-1}
+        >
           {searchable ? (
             <li role="presentation" className="form-select__search">
               <input

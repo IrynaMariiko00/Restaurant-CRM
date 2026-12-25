@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { useRestaurantProfile } from "@/hooks/useRestaurantProfile";
+import { OpeningHours } from "./components/OpeningHours";
 
 export const WelcomePage: React.FC = () => {
   const { t } = useTranslation();
@@ -101,6 +102,8 @@ export const WelcomePage: React.FC = () => {
             </div>
           </button>
         </Link>
+
+        <OpeningHours />
       </nav>
     </div>
   );

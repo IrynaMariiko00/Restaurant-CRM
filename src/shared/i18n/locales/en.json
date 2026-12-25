@@ -1,4 +1,28 @@
 {
+  "schedule": {
+    "col_open": "Opens",
+    "col_close": "Closes",
+    "open_day": "Working day",
+    "hours_title": "Opening hours",
+    "closed_day": "Day off",
+    "empty": "The schedule is not set up yet",
+    "load_error": "Could not load the schedule",
+    "save": "Save changes",
+    "reset": "Discard changes",
+    "saved": "Schedule saved",
+    "save_error": "Could not save the schedule",
+    "time_required": "Set opening and closing time",
+    "time_order": "Opening must be before closing",
+    "days": {
+      "MONDAY": "Monday",
+      "TUESDAY": "Tuesday",
+      "WEDNESDAY": "Wednesday",
+      "THURSDAY": "Thursday",
+      "FRIDAY": "Friday",
+      "SATURDAY": "Saturday",
+      "SUNDAY": "Sunday"
+    }
+  },
   "reviews": {
     "title": "Reviews",
     "subtitle": "Guest reviews of their visits",

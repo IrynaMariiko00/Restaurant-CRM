@@ -78,16 +78,16 @@ export const WelcomePage = () => {
               icon={SquareStack}
             />
             <AdminNavButton
+              to="/staff/restaurant"
               label={t("admin.restaurant_title")}
-              description={t("admin.coming_soon_short")}
+              description={t("admin.restaurant_desc")}
               icon={Store}
-              disabled
             />
             <AdminNavButton
+              to="/staff/schedule"
               label={t("admin.schedule_title")}
-              description={t("admin.coming_soon_short")}
+              description={t("admin.schedule_desc")}
               icon={CalendarDays}
-              disabled
             />
           </div>
         )}

@@ -5,6 +5,7 @@ import { StaffApp } from "@/apps/staff/StaffApp";
 import { ScanQRCodePage } from "@/apps/guest/pages/ScanQRCodePage/ScanQRCodePage";
 import { GuestTableJoinPage } from "@/apps/guest/pages/GuestTableJoinPage/GuestTableJoinPage";
 import { AboutPage } from "@/pages/AboutPage/AboutPage";
+import { ReviewPage } from "@/pages/ReviewPage/ReviewPage";
 import { MenuListPage } from "@/pages/Menu/MenuListPage";
 import { MenuItemDetailPage } from "@/pages/Menu/MenuItemDetailPage";
 import { LoginPage } from "@/pages/LoginPage/LoginPage";
@@ -38,6 +39,7 @@ function App() {
           }
         />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/review" element={<ReviewPage />} />
         <Route path="/menu" element={<MenuListPage />} />
         <Route path="/menu/:id" element={<MenuItemDetailPage />} />
 

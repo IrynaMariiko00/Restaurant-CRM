@@ -17,6 +17,7 @@ import { EditCommentDialog } from "./components/EditCommentDialog";
 import { EditQuantityDialog } from "./components/EditQuantityDialog";
 import { EmptyOrder } from "./components/EmptyOrder";
 import { GuestOrderItem, type GuestItemAction } from "./components/GuestOrderItem";
+import { GuestReviewPrompt } from "./components/GuestReviewPrompt";
 import { PayDialog } from "./components/PayDialog";
 import { useGuestOrder } from "./hooks/useGuestOrder";
 
@@ -123,6 +124,8 @@ export const GuestOrderPage = () => {
           {renderItems(group.orderItems, false)}
         </section>
       ))}
+
+      <GuestReviewPrompt />
 
       <div className="guest-order__total">
         <p className="order-summary__label">{t("orders.guest_my_total")}</p>

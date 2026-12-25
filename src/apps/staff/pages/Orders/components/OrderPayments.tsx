@@ -1,4 +1,4 @@
-import { RefreshCw } from "lucide-react";
+import { Link2, RefreshCw } from "lucide-react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { ordersApi } from "@/api/orders";
@@ -8,6 +8,7 @@ import { formatOrderDateTime } from "@/shared/orders/orderItems";
 import { useOrderMoney } from "@/shared/orders/useOrderMoney";
 import { PaymentStatusBadge } from "@/shared/payments/PaymentStatusBadge";
 import { canSyncPayment, useSyncPayment } from "@/shared/payments/useSyncPayment";
+import { useReviewInvitation } from "@/shared/reviews/useReviewInvitation";
 import type { Payment } from "@/types/payment";
 
 type OrderPaymentsProps = {
@@ -34,6 +35,7 @@ export function OrderPayments({ orderId }: OrderPaymentsProps) {
   });
 
   const payments: Payment[] = data?.items ?? [];
+  const { busyId: inviteBusyId, copyLink } = useReviewInvitation();
 
   const { syncingId, sync } = useSyncPayment((synced) => {
     setData((prev) =>
@@ -98,6 +100,17 @@ export function OrderPayments({ orderId }: OrderPaymentsProps) {
                   </button>
                 )}
               </div>
+              {payment.method === "CASH" && payment.status === "SUCCEEDED" && (
+                <button
+                  type="button"
+                  className="order-item__link inline-flex cursor-pointer items-center gap-1.5 self-start text-sm font-medium text-[var(--secondary-text)] disabled:opacity-60"
+                  disabled={inviteBusyId === payment.paymentId}
+                  onClick={() => void copyLink(payment.paymentId)}
+                >
+                  <Link2 className="h-3.5 w-3.5" aria-hidden />
+                  {t("reviews.invite_copy")}
+                </button>
+              )}
             </li>
           ))}
         </ul>

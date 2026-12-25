@@ -5,6 +5,7 @@ import {
   Home,
   LogOut,
   SquareStack,
+  Star,
   Store,
   UserCircle,
   Users,
@@ -44,6 +45,11 @@ export function StaffSidebarNav({ onNavigate }: StaffSidebarNavProps) {
           to: "/staff/payments",
           label: t("payments.title"),
           icon: CreditCard,
+        },
+        {
+          to: "/staff/reviews",
+          label: t("reviews.title"),
+          icon: Star,
         },
         {
           to: "/staff/users",

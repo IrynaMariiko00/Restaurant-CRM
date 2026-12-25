@@ -13,6 +13,7 @@ export type ConfirmDialogProps = {
   size?: "default" | "wide";
   stackedActions?: boolean;
   isLoading?: boolean;
+  confirmDisabled?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 };
@@ -28,6 +29,7 @@ export function ConfirmDialog({
   size = "default",
   stackedActions = false,
   isLoading = false,
+  confirmDisabled = false,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
@@ -113,7 +115,7 @@ export function ConfirmDialog({
             className={`${tone === "danger" ? "btn-danger" : "btn-accent"} btn-block${
               stackedActions ? " btn-sm" : ""
             }`}
-            disabled={isLoading}
+            disabled={isLoading || confirmDisabled}
             onClick={onConfirm}
           >
             {isLoading ? (
